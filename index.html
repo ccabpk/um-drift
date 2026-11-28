@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ur">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
@@ -15,7 +15,7 @@
             -webkit-tap-highlight-color: transparent;
         }
 
-        /* ================= سٹارٹ اسکرین ================= */
+        /* ================= Start Screen ================= */
         #start-modal {
             position: fixed;
             inset: 0;
@@ -95,7 +95,7 @@
             border-radius: 999px;
         }
 
-        /* ================= صاف اور کم رش والا HUD ================= */
+        /* ================= Clean HUD ================= */
         #hud-top {
             position: absolute;
             top: 8px;
@@ -131,7 +131,7 @@
         #active-char-badge { font-size: 11px; font-weight: 800; color: #4ade80; }
         #vehicle-status { font-size: 10px; color: #facc15; margin-top: 2px; }
 
-        /* باس HP بار (صرف باس کے دوران نظر آئے گا) */
+        /* Boss HP Bar (Visible only during boss fight) */
         #boss-hud {
             position: absolute;
             top: 66px;
@@ -150,7 +150,7 @@
             white-space: nowrap;
         }
 
-        /* صرف اسٹیج تبدیلی کا صاف بینر */
+        /* Stage Transition Banner */
         #stage-banner {
             position: absolute;
             top: 22%;
@@ -171,7 +171,7 @@
             max-width: 86vw;
         }
 
-        /* ================= شاپ اور گیم اوور ================= */
+        /* ================= Shop & Game Over ================= */
         #shop-modal {
             position: fixed;
             inset: 0;
@@ -266,7 +266,7 @@
             cursor: pointer;
         }
 
-        /* ================= منی میپ، سپیڈومیٹر اور ایکشن بٹنز ================= */
+        /* ================= Minimap, Speedometer & Action Buttons ================= */
         #minimap-wrap {
             position: absolute;
             bottom: 98px;
@@ -409,11 +409,11 @@
 </head>
 <body>
 
-    <!-- سٹارٹ ماڈل -->
+    <!-- Start Modal -->
     <div id="start-modal">
         <div class="modal-card">
             <div class="modal-title">UM-DRIFT 3D</div>
-            <div class="modal-sub">20 اسٹیجز کا سلسلہ • کردار منتخب کریں</div>
+            <div class="modal-sub">20-Stage Campaign • Select Character</div>
             <div class="char-pick-row">
                 <button class="char-pick-btn selected" id="pick-usama" onclick="selectStartChar(0)">
                     <div class="avatar-frame">
@@ -428,8 +428,8 @@
                             <path d="M43 51 Q50 56 57 51 Z" fill="#ffffff"/>
                         </svg>
                     </div>
-                    <div>Usama (اسامہ)</div>
-                    <div class="char-role-tag">اسٹوڈنٹ ڈرائیور</div>
+                    <div>Usama</div>
+                    <div class="char-role-tag">Student Driver</div>
                 </button>
                 <button class="char-pick-btn" id="pick-musa" onclick="selectStartChar(1)">
                     <div class="avatar-frame">
@@ -444,113 +444,113 @@
                             <path d="M44 52 Q50 56 56 52" stroke="#1e293b" stroke-width="2.2" fill="none"/>
                         </svg>
                     </div>
-                    <div>Musa (موسیٰ)</div>
-                    <div class="char-role-tag">اسٹوڈنٹ ریسر</div>
+                    <div>Musa</div>
+                    <div class="char-role-tag">Student Racer</div>
                 </button>
             </div>
-            <button class="primary-btn" id="btn-start-game">▶ اسٹیج 1 شروع کریں</button>
-            <div class="online-pill" id="online-status">🌐 آن لائن موڈ تیار</div>
+            <button class="primary-btn" id="btn-start-game">▶ Start Stage 1</button>
+            <div class="online-pill" id="online-status">🌐 Online Mode Ready</div>
         </div>
     </div>
 
-    <!-- ٹاپ HUD -->
+    <!-- Top HUD -->
     <div id="hud-top">
         <div class="hud-panel">
-            <div id="title-badge">اسٹیج <span id="stage-num">1</span>/20 • <span id="city-name-badge">لاہور سٹی</span> <span id="difficulty-badge" style="color:#fb923c; font-size:10px;"></span></div>
+            <div id="title-badge">Stage <span id="stage-num">1</span>/20 • <span id="city-name-badge">Lahore City</span> <span id="difficulty-badge" style="color:#fb923c; font-size:10px;"></span></div>
             <div id="stats-row">
-                <div>سکور: <span class="stat-val" id="score">0</span>/<span class="stat-val" id="stage-target">350</span></div>
-                <div>کوائنز: <span class="gold-val" id="coins-val">50</span></div>
-                <div>چانس: <span class="hp-val" id="chances-val">3</span>/3</div>
+                <div>Score: <span class="stat-val" id="score">0</span>/<span class="stat-val" id="stage-target">350</span></div>
+                <div>Coins: <span class="gold-val" id="coins-val">50</span></div>
+                <div>Lives: <span class="hp-val" id="chances-val">3</span>/3</div>
                 <div>HP: <span class="hp-val" id="hp-val">150</span></div>
-                <div>گاڑی: <span class="stat-val" id="veh-hp-val">180</span></div>
+                <div>Vehicle: <span class="stat-val" id="veh-hp-val">180</span></div>
             </div>
         </div>
         <div class="hud-panel" style="text-align: right;">
             <div id="active-char-badge">Usama</div>
-            <div id="vehicle-status">🚗 کار</div>
+            <div id="vehicle-status">🚗 Car</div>
         </div>
     </div>
 
-    <div id="boss-hud">👹 باس HP: <span id="boss-hp">0</span></div>
+    <div id="boss-hud">👹 Boss HP: <span id="boss-hp">0</span></div>
     <div id="stage-banner"></div>
 
-    <!-- شاپ ماڈل -->
+    <!-- Shop Modal -->
     <div id="shop-modal">
         <div id="shop-box">
             <div class="shop-header">
-                <div class="shop-title">🛒 شاپ</div>
+                <div class="shop-title">🛒 Shop</div>
                 <div class="shop-coins">🪙 <span id="shop-coin-count">50</span></div>
             </div>
             <div class="shop-item">
                 <div>
-                    <div class="shop-item-name">🔧 گاڑی مرمت</div>
-                    <div class="shop-item-cost">30 کوائنز</div>
+                    <div class="shop-item-name">🔧 Repair Vehicle</div>
+                    <div class="shop-item-cost">30 Coins</div>
                 </div>
-                <button class="shop-buy-btn" onclick="repairCurrentVehicleShop()">مرمت</button>
+                <button class="shop-buy-btn" onclick="repairCurrentVehicleShop()">Repair</button>
             </div>
             <div class="shop-item">
                 <div>
-                    <div class="shop-item-name">🔥 گن مشین</div>
-                    <div class="shop-item-cost">90 کوائنز</div>
+                    <div class="shop-item-name">🔥 Machine Gun</div>
+                    <div class="shop-item-cost">90 Coins</div>
                 </div>
-                <button class="shop-buy-btn" id="buy-machinegun" onclick="buyItem('machinegun', 90)">خریدیں</button>
+                <button class="shop-buy-btn" id="buy-machinegun" onclick="buyItem('machinegun', 90)">Buy</button>
             </div>
             <div class="shop-item">
                 <div>
-                    <div class="shop-item-name">🚀 راکٹ لانچر</div>
-                    <div class="shop-item-cost">80 کوائنز</div>
+                    <div class="shop-item-name">🚀 Rocket Launcher</div>
+                    <div class="shop-item-cost">80 Coins</div>
                 </div>
-                <button class="shop-buy-btn" id="buy-rocket" onclick="buyItem('rocket', 80)">خریدیں</button>
+                <button class="shop-buy-btn" id="buy-rocket" onclick="buyItem('rocket', 80)">Buy</button>
             </div>
             <div class="shop-item">
                 <div>
-                    <div class="shop-item-name">⚡ لیزر گن</div>
-                    <div class="shop-item-cost">100 کوائنز</div>
+                    <div class="shop-item-name">⚡ Laser Gun</div>
+                    <div class="shop-item-cost">100 Coins</div>
                 </div>
-                <button class="shop-buy-btn" id="buy-laser" onclick="buyItem('laser', 100)">خریدیں</button>
+                <button class="shop-buy-btn" id="buy-laser" onclick="buyItem('laser', 100)">Buy</button>
             </div>
             <div class="shop-item">
                 <div>
-                    <div class="shop-item-name">🚤 بوٹ</div>
-                    <div class="shop-item-cost">120 کوائنز</div>
+                    <div class="shop-item-name">🚤 Speed Boat</div>
+                    <div class="shop-item-cost">120 Coins</div>
                 </div>
-                <button class="shop-buy-btn" id="buy-boat" onclick="buyItem('boat', 120)">خریدیں</button>
+                <button class="shop-buy-btn" id="buy-boat" onclick="buyItem('boat', 120)">Buy</button>
             </div>
-            <button id="btn-close-shop">▶ جاری رکھیں</button>
+            <button id="btn-close-shop">▶ Resume</button>
         </div>
     </div>
 
-    <!-- گیم اوور ماڈل -->
+    <!-- Game Over Modal -->
     <div id="game-over-modal">
         <div class="modal-card" style="border-color: #ef4444;">
-            <div id="go-title">💀 گیم اوور</div>
-            <div class="go-line" id="go-reason">تمام چانسز ختم ہو گئے</div>
-            <div class="go-line">اسٹیج: <strong id="go-stage">1</strong> / 20 (<span id="go-city">لاہور سٹی</span>)</div>
-            <div class="go-line">سکور: <strong id="go-score">0</strong></div>
-            <div class="go-line">ہائی سکور: <strong id="go-high">0</strong></div>
-            <button id="btn-restart">🔄 اسٹیج 1 سے دوبارہ شروع کریں</button>
+            <div id="go-title">💀 Game Over</div>
+            <div class="go-line" id="go-reason">All lives lost</div>
+            <div class="go-line">Stage: <strong id="go-stage">1</strong> / 20 (<span id="go-city">Lahore City</span>)</div>
+            <div class="go-line">Score: <strong id="go-score">0</strong></div>
+            <div class="go-line">High Score: <strong id="go-high">0</strong></div>
+            <button id="btn-restart">🔄 Restart from Stage 1</button>
         </div>
     </div>
 
-    <!-- ایکشن بٹنز -->
+    <!-- Action Buttons -->
     <div id="action-bar">
-        <button class="action-btn" id="btn-shop">🛒 شاپ</button>
-        <button class="action-btn" id="btn-enter">🚶 سوار / اتریں</button>
-        <button class="action-btn" id="btn-cam">🎥 کیمرہ</button>
-        <button class="action-btn" id="btn-reset">📍 ری سیٹ</button>
+        <button class="action-btn" id="btn-shop">🛒 Shop</button>
+        <button class="action-btn" id="btn-enter">🚶 Enter / Exit</button>
+        <button class="action-btn" id="btn-cam">🎥 Camera</button>
+        <button class="action-btn" id="btn-reset">📍 Reset</button>
     </div>
 
     <div id="vehicle-actions">
-        <button id="btn-veh-fire">🔫 فائر</button>
+        <button id="btn-veh-fire">🔫 Fire</button>
     </div>
 
     <div id="foot-actions">
-        <button class="foot-btn" id="btn-pistol">🔫 پستول</button>
-        <button class="foot-btn" id="btn-machinegun">🔥 گن مشین</button>
-        <button class="foot-btn" id="btn-rocket">🚀 راکٹ</button>
-        <button class="foot-btn" id="btn-laser">⚡ لیزر</button>
-        <button class="foot-btn" id="btn-water">🧯 پانی</button>
-        <button class="foot-btn" id="btn-sprint">🏃 دوڑیں</button>
+        <button class="foot-btn" id="btn-pistol">🔫 Pistol</button>
+        <button class="foot-btn" id="btn-machinegun">🔥 Machine Gun</button>
+        <button class="foot-btn" id="btn-rocket">🚀 Rocket</button>
+        <button class="foot-btn" id="btn-laser">⚡ Laser</button>
+        <button class="foot-btn" id="btn-water">🧯 Water</button>
+        <button class="foot-btn" id="btn-sprint">🏃 Sprint</button>
     </div>
 
     <div id="minimap-wrap">
@@ -606,7 +606,7 @@
             } catch (e) {}
         }
 
-        // ================= گیم اسٹیٹ =================
+        // ================= Game State =================
         let gameStarted = false;
         let isPaused = false;
         let isGameOver = false;
@@ -629,7 +629,8 @@
         let bossHp = 0;
         let isCurrentStageSea = false;
 
-        const WATER_ZONE = { x: 0, z: -135, w: 150, d: 100 };
+        // Expanded Water Zone
+        const WATER_ZONE = { x: 0, z: -155, w: 220, d: 150 };
         const BLOCK_STEP = 32;
         const laneX = [-24, -8, 8, 24];
 
@@ -643,11 +644,11 @@
                     label: '',
                     scoreStep: 350 + stageNum * 110,
                     bossHp: 550 + stageNum * 140,
-                    bossSpeed: 0.16,
-                    guardCount: 2, // رش کم رکھنے کے لیے 2 گارڈز
+                    bossSpeed: 0.125,
+                    guardCount: 2,
                     guardHp: 85 + stageNum * 5,
-                    guardSpeed: 0.16,
-                    gangCount: 2, // رش کم رکھنے کے لیے 2 گینگ ممبرز
+                    guardSpeed: 0.125,
+                    gangCount: 2,
                     gangHp: 70,
                     enemyDmgMult: 1.0,
                     policeSpeed: 0.24,
@@ -655,16 +656,16 @@
                 };
             }
             const tier = stageNum - 15;
-            const tierNames = ['', 'ہارڈ I', 'ہارڈ II', 'ہارڈ III', 'ہارڈ IV', 'فائنل'];
+            const tierNames = ['', 'Hard I', 'Hard II', 'Hard III', 'Hard IV', 'Final'];
             return {
                 tier,
-                label: tierNames[tier] || `لیول +${tier}`,
+                label: tierNames[tier] || `Level +${tier}`,
                 scoreStep: 700 + tier * 260,
                 bossHp: 2650 + tier * 420,
-                bossSpeed: 0.17 + tier * 0.015,
+                bossSpeed: 0.135 + tier * 0.012,
                 guardCount: 3,
                 guardHp: 120 + tier * 25,
-                guardSpeed: 0.17 + tier * 0.015,
+                guardSpeed: 0.135 + tier * 0.012,
                 gangCount: 3,
                 gangHp: 95 + tier * 20,
                 enemyDmgMult: 1 + tier * 0.2,
@@ -674,10 +675,10 @@
         }
 
         const STAGE_CITIES = [
-            'لاہور سٹی', 'کراچی پورٹ', 'اسلام آباد سٹی', 'ملتان سٹی', 'فیصل آباد سٹی',
-            'سیالکوٹ سٹی', 'پشاور سٹی', 'کوئٹہ سٹی', 'گوجرانوالہ سٹی', 'حیدرآباد سٹی',
-            'بہاولپور سٹی', 'سرگودھا سٹی', 'سکھر سٹی', 'ایبٹ آباد سٹی', 'مری ہلز',
-            'گوادر سی پورٹ', 'مکران کوسٹ', 'عرب سی بیچ', 'انڈس ڈیلٹا', 'ڈیپ سی فائنل'
+            'Lahore City', 'Karachi Port', 'Islamabad City', 'Multan City', 'Faisalabad City',
+            'Sialkot City', 'Peshawar City', 'Quetta City', 'Gujranwala City', 'Hyderabad City',
+            'Bahawalpur City', 'Sargodha City', 'Sukkur City', 'Abbottabad City', 'Murree Hills',
+            'Gwadar Sea Port', 'Makran Coast', 'Arabian Sea Beach', 'Indus Delta', 'Deep Sea Final'
         ];
 
         function getCityNameForStage(stage) {
@@ -694,12 +695,12 @@
             bannerTimeout = setTimeout(() => { banner.style.display = 'none'; }, 3200);
         }
 
-        // ================= Three.js سین =================
+        // ================= Three.js Scene =================
         const scene = new THREE.Scene();
         scene.background = new THREE.Color(0x87ceeb);
-        scene.fog = new THREE.FogExp2(0x87ceeb, 0.0022);
+        scene.fog = new THREE.FogExp2(0x87ceeb, 0.0018);
 
-        const camera = new THREE.PerspectiveCamera(62, window.innerWidth / window.innerHeight, 0.1, 750);
+        const camera = new THREE.PerspectiveCamera(62, window.innerWidth / window.innerHeight, 0.1, 1100);
         camera.position.set(0, 7, 22);
 
         const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
@@ -711,25 +712,6 @@
         const dirLight = new THREE.DirectionalLight(0xfffbeb, 0.9);
         dirLight.position.set(45, 80, 35);
         scene.add(dirLight);
-
-        function createGreenCheckeredTexture() {
-            const c = document.createElement('canvas');
-            c.width = 32; c.height = 32;
-            const ctx = c.getContext('2d');
-            ctx.fillStyle = '#ffffff';
-            ctx.fillRect(0, 0, 32, 32);
-            ctx.fillStyle = '#15803d';
-            for (let y = 0; y < 32; y += 8) {
-                for (let x = 0; x < 32; x += 8) {
-                    if (((x + y) / 8) % 2 === 0) ctx.fillRect(x, y, 8, 8);
-                }
-            }
-            const tex = new THREE.CanvasTexture(c);
-            tex.wrapS = THREE.RepeatWrapping;
-            tex.wrapT = THREE.RepeatWrapping;
-            return tex;
-        }
-        const studentCheckeredTex = createGreenCheckeredTexture();
 
         function createBuildingTexture(baseColor) {
             const c = document.createElement('canvas');
@@ -816,22 +798,22 @@
             for (let i = 0; i < count; i++) {
                 const pal = boatPalette[i % boatPalette.length];
                 const bObj = createBoat(pal.hull, pal.stripe);
-                const bx = seaStage ? ((i % 2 === 0 ? 1 : -1) * (62 + i * 26)) : (WATER_ZONE.x - 35 + i * 70);
-                const bz = seaStage ? (-80 + i * 48) : (WATER_ZONE.z - 15);
+                const bx = seaStage ? ((i % 2 === 0 ? 1 : -1) * (75 + i * 38)) : (WATER_ZONE.x - 55 + i * 110);
+                const bz = seaStage ? (-110 + i * 72) : (WATER_ZONE.z - 20);
                 const heading = i % 2 === 0 ? 0 : Math.PI;
                 bObj.mesh.position.set(bx, 0.1, bz);
                 bObj.mesh.rotation.y = heading;
                 shipsGroup.add(bObj.mesh);
                 seaBoats.push({
                     id: `seaboat_${i}`,
-                    name: `اسپیڈ بوٹ #${i + 1} 🚤`,
+                    name: `Speed Boat #${i + 1} 🚤`,
                     mesh: bObj.mesh,
                     dmgFlame: bObj.dmgFlame,
                     bodyMat: bObj.bodyMat,
                     origColor: bObj.origColor,
                     wheels: [],
                     speed: 0,
-                    baseSpeed: 0.24 + (i % 2) * 0.06,
+                    baseSpeed: 0.17 + (i % 2) * 0.04,
                     heading,
                     radius: 2.3,
                     type: 'water',
@@ -855,9 +837,10 @@
 
             if (isCurrentStageSea) {
                 scene.background = new THREE.Color(0x0284c7);
-                scene.fog = new THREE.FogExp2(0x0369a1, 0.0014);
+                scene.fog = new THREE.FogExp2(0x0369a1, 0.00105);
 
-                const seaGeo = new THREE.PlaneGeometry(1400, 1400);
+                // Vast Open Sea (2200x2200)
+                const seaGeo = new THREE.PlaneGeometry(2200, 2200);
                 seaGeo.rotateX(-Math.PI / 2);
                 const seaMesh = new THREE.Mesh(seaGeo, new THREE.MeshPhongMaterial({ color: 0x0369a1, shininess: 95 }));
                 seaMesh.position.y = -0.15;
@@ -879,10 +862,11 @@
                 });
 
                 const shipConfigs = [
-                    { x: 95, z: -60, dir: 1, col: 0x1e293b, cab: 0xf8fafc, sc: 1.05 },
-                    { x: -105, z: 45, dir: -1, col: 0x0f766e, cab: 0xe2e8f0, sc: 1.15 },
-                    { x: 155, z: 95, dir: 1, col: 0x1e3a8a, cab: 0xfacc15, sc: 1.0 },
-                    { x: -165, z: -110, dir: -1, col: 0x7f1d1d, cab: 0xf8fafc, sc: 1.2 }
+                    { x: 115, z: -80, dir: 1, col: 0x1e293b, cab: 0xf8fafc, sc: 1.05 },
+                    { x: -135, z: 65, dir: -1, col: 0x0f766e, cab: 0xe2e8f0, sc: 1.15 },
+                    { x: 210, z: 130, dir: 1, col: 0x1e3a8a, cab: 0xfacc15, sc: 1.0 },
+                    { x: -225, z: -155, dir: -1, col: 0x7f1d1d, cab: 0xf8fafc, sc: 1.2 },
+                    { x: 310, z: -30, dir: -1, col: 0x334155, cab: 0x38bdf8, sc: 1.1 }
                 ];
                 const diffCfg = getStageDifficulty(stageNum);
                 shipConfigs.forEach((scfg, i) => {
@@ -894,7 +878,7 @@
                         mesh: sObj.mesh,
                         dmgFlame: sObj.dmgFlame,
                         dir: scfg.dir,
-                        speed: 0.18 + (i % 2) * 0.05 + diffCfg.tier * 0.02,
+                        speed: 0.135 + (i % 2) * 0.03 + diffCfg.tier * 0.015,
                         hw: 4.5 * scfg.sc,
                         hd: 14.5 * scfg.sc,
                         hp: diffCfg.shipHp,
@@ -908,9 +892,9 @@
                 const skyColors = [0x87ceeb, 0x7dd3fc, 0x93c5fd, 0xfde68a, 0xa5f3fc];
                 const skyHex = skyColors[(stageNum - 1) % skyColors.length];
                 scene.background = new THREE.Color(skyHex);
-                scene.fog = new THREE.FogExp2(skyHex, 0.0022);
+                scene.fog = new THREE.FogExp2(skyHex, 0.0019);
 
-                const groundGeo = new THREE.PlaneGeometry(760, 760);
+                const groundGeo = new THREE.PlaneGeometry(860, 860);
                 groundGeo.rotateX(-Math.PI / 2);
                 const ground = new THREE.Mesh(groundGeo, new THREE.MeshLambertMaterial({ color: 0x334155 }));
                 ground.position.y = -0.05;
@@ -918,14 +902,14 @@
 
                 const roadMat = new THREE.MeshBasicMaterial({ color: 0xfacc15 });
                 for (let gx = -160; gx <= 160; gx += BLOCK_STEP) {
-                    const gGeo = new THREE.PlaneGeometry(0.35, 420);
+                    const gGeo = new THREE.PlaneGeometry(0.35, 440);
                     gGeo.rotateX(-Math.PI / 2);
                     const line = new THREE.Mesh(gGeo, roadMat);
                     line.position.set(gx, 0.01, 0);
                     cityGroup.add(line);
                 }
                 for (let gz = -160; gz <= 160; gz += BLOCK_STEP) {
-                    const zGeo = new THREE.PlaneGeometry(420, 0.35);
+                    const zGeo = new THREE.PlaneGeometry(440, 0.35);
                     zGeo.rotateX(-Math.PI / 2);
                     const line = new THREE.Mesh(zGeo, roadMat);
                     line.position.set(0, 0.01, gz);
@@ -959,7 +943,7 @@
             }
         }
 
-        // ================= گاڑیاں =================
+        // ================= Vehicles =================
         function createRealisticCar(primaryColor, type = 'sports') {
             const car = new THREE.Group();
             const bodyMat = new THREE.MeshPhongMaterial({ color: primaryColor, shininess: 85, specular: 0x555555 });
@@ -1043,9 +1027,9 @@
         scene.add(boatMesh);
 
         const vehicles = [
-            { id: 'car', name: 'اسپورٹس کار', mesh: sportsCar.mesh, wheels: sportsCar.wheels, bodyMat: sportsCar.bodyMat, dmgFlame: sportsCar.dmgFlame, origColor: sportsCar.origColor, speed: 0, heading: 0, radius: 2.2, type: 'ground', hp: 180, maxHp: 180, destroyed: false, unlocked: true },
-            { id: 'tank', name: 'ٹینک 🛡️', mesh: tankObj.mesh, turret: tankObj.turret, dmgFlame: tankObj.dmgFlame, wheels: [], speed: 0, heading: 0, radius: 3.6, type: 'tank', hp: 400, maxHp: 400, destroyed: false, unlocked: true },
-            { id: 'boat', name: 'بوٹ 🚤', mesh: boatMesh, dmgFlame: playerBoatObj.dmgFlame, bodyMat: playerBoatObj.bodyMat, origColor: playerBoatObj.origColor, wheels: [], speed: 0, heading: 0, radius: 2.4, type: 'water', hp: 250, maxHp: 250, destroyed: false, unlocked: false }
+            { id: 'car', name: 'Sports Car', mesh: sportsCar.mesh, wheels: sportsCar.wheels, bodyMat: sportsCar.bodyMat, dmgFlame: sportsCar.dmgFlame, origColor: sportsCar.origColor, speed: 0, heading: 0, radius: 2.2, type: 'ground', hp: 180, maxHp: 180, destroyed: false, unlocked: true },
+            { id: 'tank', name: 'Battle Tank 🛡️', mesh: tankObj.mesh, turret: tankObj.turret, dmgFlame: tankObj.dmgFlame, wheels: [], speed: 0, heading: 0, radius: 3.6, type: 'tank', hp: 400, maxHp: 400, destroyed: false, unlocked: true },
+            { id: 'boat', name: 'Speed Boat 🚤', mesh: boatMesh, dmgFlame: playerBoatObj.dmgFlame, bodyMat: playerBoatObj.bodyMat, origColor: playerBoatObj.origColor, wheels: [], speed: 0, heading: 0, radius: 2.4, type: 'water', hp: 250, maxHp: 250, destroyed: false, unlocked: false }
         ];
 
         const trafficColors = [0x2563eb, 0x16a34a, 0xeab308, 0x9333ea, 0x06b6d4, 0xf97316];
@@ -1056,14 +1040,14 @@
             scene.add(tc.mesh);
             trafficCars.push({
                 mesh: tc.mesh, wheels: tc.wheels, bodyMat: tc.bodyMat, dmgFlame: tc.dmgFlame, origColor: tc.origColor,
-                baseSpeed: 0.22 + (i % 2) * 0.05, speed: 0, heading: Math.PI, radius: 2.2, type: 'ground',
+                baseSpeed: 0.16 + (i % 2) * 0.035, speed: 0, heading: Math.PI, radius: 2.2, type: 'ground',
                 hp: 100, maxHp: 100, destroyed: false, hijacked: false, stopTimer: 0, unlocked: true
             });
         }
 
-        // ================= کردار =================
+        // ================= Characters =================
         function createCharacter(name, shirtColor, pantsColor, scale, withGun = true, options = {}) {
-            const { isBoss = false, isPolice = false, isStudent = false, isGang = false, hairColor = 0x111827 } = options;
+            const { isBoss = false, isPolice = false, isStudent = false, hairColor = 0x111827 } = options;
             const grp = new THREE.Group();
             const skinMat = new THREE.MeshLambertMaterial({ color: isBoss ? 0xfca5a5 : (isStudent ? 0xf5cba0 : 0xf1c27d) });
             const shirtMat = new THREE.MeshLambertMaterial({ color: isStudent ? 0xffffff : shirtColor });
@@ -1214,8 +1198,8 @@
             ['machinegun', 'rocket', 'laser', 'boat'].forEach(item => {
                 const btn = document.getElementById(`buy-${item}`);
                 if (!btn) return;
-                if (ownedItems[item]) { btn.innerText = 'حاصل ✓'; btn.classList.add('owned'); }
-                else { btn.innerText = 'خریدیں'; btn.classList.remove('owned'); }
+                if (ownedItems[item]) { btn.innerText = 'Owned ✓'; btn.classList.add('owned'); }
+                else { btn.innerText = 'Buy'; btn.classList.remove('owned'); }
             });
             if (ownedItems.machinegun) document.getElementById('btn-machinegun').style.display = 'inline-block';
             if (ownedItems.rocket) document.getElementById('btn-rocket').style.display = 'inline-block';
@@ -1340,7 +1324,7 @@
         const gangFactions = [{ clan: 'Red Vipers', shirt: 0x991b1b, pants: 0x111827 }, { clan: 'Black Cobras', shirt: 0x1e293b, pants: 0x374151 }];
         for (let i = 0; i < 4; i++) {
             const gf = gangFactions[i % 2];
-            const gm = createCharacter(`Gang-${i + 1}`, gf.shirt, gf.pants, 0.98, true, { isGang: true });
+            const gm = createCharacter(`Gang-${i + 1}`, gf.shirt, gf.pants, 0.98, true);
             gm.clan = gf.clan; gm.alive = false; gm.arrested = false; gm.hp = 70; gm.shootCooldown = 35 + i * 10; gm.respawnTimer = 0;
             gm.mesh.visible = false; gm.mesh.position.set(0, -50, 0);
             scene.add(gm.mesh);
@@ -1353,7 +1337,7 @@
         scene.add(bossChar.mesh);
 
         for (let i = 0; i < 4; i++) {
-            const guard = createCharacter(`Guard-${i + 1}`, 0x7f1d1d, 0x0f172a, 1.05, true, { isGang: true });
+            const guard = createCharacter(`Guard-${i + 1}`, 0x7f1d1d, 0x0f172a, 1.05, true);
             guard.mesh.visible = false; guard.mesh.position.set(0, -50, 0); guard.alive = false; guard.arrested = false; guard.hp = 85;
             scene.add(guard.mesh);
             bossArmy.push(guard);
@@ -1390,7 +1374,7 @@
             triggerPoliceChase();
             document.getElementById('boss-hp').innerText = bossHp;
             document.getElementById('boss-hud').style.display = 'block';
-            showStageBanner(`👹 اسٹیج ${currentStage} باس ظاہر ہو گیا!`);
+            showStageBanner(`👹 Stage ${currentStage} Boss Appeared!`);
             playSound(160, 75, 0.3, 'sawtooth', 0.22);
         }
 
@@ -1401,7 +1385,7 @@
             document.getElementById('boss-hud').style.display = 'none';
         }
 
-        // باس کی شکست پر لائن وائز اگلے اسٹیج پر منتقلی
+        // Advance sequentially to the next stage upon defeating the boss
         function onBossDefeated() {
             if (!bossActive) return;
             hideBossAndArmy();
@@ -1415,19 +1399,19 @@
             if (currentStage < MAX_STAGES) {
                 const clearedStage = currentStage;
                 currentStage++;
-                const diff = getStageDifficulty(currentStage);
-                stageTargetScore = score + diff.scoreStep;
+                const nextDiff = getStageDifficulty(currentStage);
+                stageTargetScore = score + nextDiff.scoreStep;
                 playerHp = MAX_PLAYER_HP;
 
                 buildCityForStage(currentStage);
                 onStageTransitionSetup(currentStage);
                 spawnGangWarGroup(currentStage);
 
-                showStageBanner(`✅ اسٹیج ${clearedStage} مکمل\nاب اسٹیج ${currentStage} / 20 شروع: ${getCityNameForStage(currentStage)}`);
+                showStageBanner(`✅ Stage ${clearedStage} Cleared!\nStarting Stage ${currentStage} / 20: ${getCityNameForStage(currentStage)}`);
                 playSound(523, 1046, 0.35, 'triangle', 0.25);
             } else {
                 stageTargetScore = score + 5000;
-                showStageBanner('🏆 تمام 20 اسٹیجز مکمل ہو گئے!');
+                showStageBanner('🏆 All 20 Stages Completed!');
                 playSound(523, 1046, 0.45, 'triangle', 0.28);
             }
             updateHUD();
@@ -1463,13 +1447,13 @@
             if (ch.inVehicle) {
                 footBar.style.display = 'none';
                 vehBar.style.display = 'flex';
-                enterBtn.innerText = '🚶 اتریں';
+                enterBtn.innerText = '🚶 Exit';
                 vStatus.innerText = ch.inVehicle.name;
             } else {
                 footBar.style.display = 'flex';
                 vehBar.style.display = 'none';
-                enterBtn.innerText = '🚗 سوار';
-                vStatus.innerText = '🏃 پیدل';
+                enterBtn.innerText = '🚗 Enter';
+                vStatus.innerText = '🏃 On Foot';
             }
         }
 
@@ -1487,7 +1471,7 @@
             playSound(190, 45, 0.45, 'sawtooth', 0.25);
         }
 
-        function damagePlayer(dmg, reason = 'تمام چانسز ختم ہو گئے') {
+        function damagePlayer(dmg, reason = 'All lives lost') {
             if (isGameOver || isPaused) return;
             playerHp -= dmg;
             if (playerHp <= 0) {
@@ -1532,7 +1516,7 @@
         const coinMat = new THREE.MeshLambertMaterial({ color: 0xfacc15 });
         function spawnCoin() {
             const c = new THREE.Mesh(coinGeo, coinMat);
-            if (isCurrentStageSea) c.position.set((Math.random() - 0.5) * 220, 1.2, (Math.random() - 0.5) * 220);
+            if (isCurrentStageSea) c.position.set((Math.random() - 0.5) * 340, 1.2, (Math.random() - 0.5) * 340);
             else {
                 const rx = (Math.floor(Math.random() * 7) - 3) * BLOCK_STEP;
                 c.position.set(rx + (Math.random() - 0.5) * 8, 1.0, (Math.random() - 0.5) * 180);
@@ -1543,12 +1527,12 @@
 
         function spawnProjectile(origin, dirVec, type, isEnemy = false) {
             let geo, mat, spd, life;
-            if (type === 'water') { geo = new THREE.SphereGeometry(0.35, 6, 6); mat = new THREE.MeshBasicMaterial({ color: 0x38bdf8 }); spd = 1.1; life = 40; }
-            else if (type === 'tank_shell') { geo = new THREE.SphereGeometry(0.45, 8, 8); mat = new THREE.MeshBasicMaterial({ color: 0xf97316 }); spd = 3.2; life = 80; }
-            else if (type === 'rocket') { geo = new THREE.CylinderGeometry(0.18, 0.18, 0.9, 8); geo.rotateX(Math.PI / 2); mat = new THREE.MeshBasicMaterial({ color: 0xf97316 }); spd = 2.2; life = 70; }
-            else if (type === 'laser') { geo = new THREE.CylinderGeometry(0.1, 0.1, 2.2, 6); geo.rotateX(Math.PI / 2); mat = new THREE.MeshBasicMaterial({ color: 0xf43f5e }); spd = 4.2; life = 50; }
-            else if (type === 'machinegun') { geo = new THREE.BoxGeometry(0.14, 0.14, 0.75); mat = new THREE.MeshBasicMaterial({ color: 0xfbbf24 }); spd = 3.4; life = 50; }
-            else { geo = new THREE.SphereGeometry(0.22, 6, 6); mat = new THREE.MeshBasicMaterial({ color: isEnemy ? 0x60a5fa : 0xfacc15 }); spd = 2.8; life = 55; }
+            if (type === 'water') { geo = new THREE.SphereGeometry(0.35, 6, 6); mat = new THREE.MeshBasicMaterial({ color: 0x38bdf8 }); spd = 0.95; life = 40; }
+            else if (type === 'tank_shell') { geo = new THREE.SphereGeometry(0.45, 8, 8); mat = new THREE.MeshBasicMaterial({ color: 0xf97316 }); spd = 2.6; life = 80; }
+            else if (type === 'rocket') { geo = new THREE.CylinderGeometry(0.18, 0.18, 0.9, 8); geo.rotateX(Math.PI / 2); mat = new THREE.MeshBasicMaterial({ color: 0xf97316 }); spd = 1.85; life = 70; }
+            else if (type === 'laser') { geo = new THREE.CylinderGeometry(0.1, 0.1, 2.2, 6); geo.rotateX(Math.PI / 2); mat = new THREE.MeshBasicMaterial({ color: 0xf43f5e }); spd = 3.5; life = 50; }
+            else if (type === 'machinegun') { geo = new THREE.BoxGeometry(0.14, 0.14, 0.75); mat = new THREE.MeshBasicMaterial({ color: 0xfbbf24 }); spd = 2.8; life = 50; }
+            else { geo = new THREE.SphereGeometry(0.22, 6, 6); mat = new THREE.MeshBasicMaterial({ color: isEnemy ? 0x60a5fa : 0xfacc15 }); spd = 2.3; life = 55; }
 
             const mesh = new THREE.Mesh(geo, mat);
             mesh.position.copy(origin);
@@ -1562,7 +1546,7 @@
                 const s = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.24, 0.24), new THREE.MeshBasicMaterial({ color }));
                 s.position.copy(pos); s.position.y += 1.0;
                 scene.add(s);
-                projectiles.push({ mesh: s, vel: new THREE.Vector3((Math.random() - 0.5) * 0.65, Math.random() * 0.45, (Math.random() - 0.5) * 0.65), type: 'spark', life: 18, isEnemy: false });
+                projectiles.push({ mesh: s, vel: new THREE.Vector3((Math.random() - 0.5) * 0.55, Math.random() * 0.4, (Math.random() - 0.5) * 0.55), type: 'spark', life: 18, isEnemy: false });
             }
         }
 
@@ -1617,7 +1601,7 @@
         spawnGangWarGroup(1);
         resetWorldCollectiblesAndFires();
 
-        // ================= کنٹرولز =================
+        // ================= Controls =================
         let selectedStartIndex = 0;
         window.selectStartChar = function(idx) {
             selectedStartIndex = idx;
@@ -1635,7 +1619,7 @@
             gameStarted = true;
             document.getElementById('start-modal').style.display = 'none';
             updateHUD();
-            showStageBanner(`اسٹیج 1 / 20: ${getCityNameForStage(1)}`);
+            showStageBanner(`Stage 1 / 20: ${getCityNameForStage(1)}`);
         });
 
         function bindHold(id, key) {
@@ -1776,7 +1760,7 @@
             buildCityForStage(1); onStageTransitionSetup(1); spawnGangWarGroup(1);
             characters[activeCharIdx].inVehicle = vehicles[0];
             updateHUD();
-            showStageBanner(`اسٹیج 1 / 20: ${getCityNameForStage(1)}`);
+            showStageBanner(`Stage 1 / 20: ${getCityNameForStage(1)}`);
         });
 
         window.addEventListener('keydown', (e) => {
@@ -1798,9 +1782,9 @@
             if (e.key === ' ') keys.nitro = false;
         });
 
-        // ================= ٹکراؤ کا نظام =================
+        // ================= Collision System =================
         function isInsideWater(x, z) {
-            if (isCurrentStageSea) return !(Math.abs(x) < 37 && Math.abs(z) < 37) && Math.abs(x) < 670 && Math.abs(z) < 670;
+            if (isCurrentStageSea) return !(Math.abs(x) < 37 && Math.abs(z) < 37) && Math.abs(x) < 1050 && Math.abs(z) < 1050;
             return Math.abs(x - WATER_ZONE.x) < (WATER_ZONE.w / 2 - 2.0) && Math.abs(z - WATER_ZONE.z) < (WATER_ZONE.d / 2 - 2.0);
         }
         function isInsideHarborIsland(x, z) { return Math.abs(x) < 37.5 && Math.abs(z) < 37.5; }
@@ -1894,7 +1878,7 @@
             mCtx.clearRect(0, 0, 88, 88);
             mCtx.fillStyle = isCurrentStageSea ? '#0369a1' : '#0f172a';
             mCtx.fillRect(0, 0, 88, 88);
-            const sc = 0.18, cx = 44, cy = 44;
+            const sc = isCurrentStageSea ? 0.11 : 0.18, cx = 44, cy = 44;
 
             if (isCurrentStageSea) {
                 mCtx.fillStyle = '#64748b';
@@ -1916,14 +1900,14 @@
             mCtx.beginPath(); mCtx.arc(cx, cy, 3.5, 0, Math.PI * 2); mCtx.fill();
         }
 
-        // ================= مین گیم لوپ =================
+        // ================= Main Game Loop =================
         let tick = 0;
         function animate() {
             requestAnimationFrame(animate);
             if (!gameStarted || isGameOver || isPaused) { renderer.render(scene, camera); return; }
 
-            tick += 0.02;
-            for (let f of fires) { f.f1.scale.y = 0.85 + Math.sin(tick * 10) * 0.25; f.f2.rotation.y += 0.1; }
+            tick += 0.016;
+            for (let f of fires) { f.f1.scale.y = 0.85 + Math.sin(tick * 10) * 0.25; f.f2.rotation.y += 0.08; }
 
             if (isCurrentStageSea) {
                 seaShips.forEach(s => {
@@ -1931,8 +1915,8 @@
                     if (!s.destroyed) {
                         s.mesh.position.z += s.dir * s.speed;
                         s.mesh.position.y = 0.2 + Math.sin(tick * 3 + s.mesh.position.x) * 0.1;
-                        if (s.mesh.position.z > 300) { s.dir = -1; s.mesh.rotation.y = 0; }
-                        if (s.mesh.position.z < -300) { s.dir = 1; s.mesh.rotation.y = Math.PI; }
+                        if (s.mesh.position.z > 460) { s.dir = -1; s.mesh.rotation.y = 0; }
+                        if (s.mesh.position.z < -460) { s.dir = 1; s.mesh.rotation.y = Math.PI; }
                     }
                 });
             }
@@ -1942,7 +1926,7 @@
                 if (sb.destroyed || sb.hijacked) return;
                 const nx = sb.mesh.position.x - Math.sin(sb.heading) * sb.baseSpeed;
                 const nz = sb.mesh.position.z - Math.cos(sb.heading) * sb.baseSpeed;
-                if (isInsideWater(nx, nz)) { sb.mesh.position.x = nx; sb.mesh.position.z = nz; sb.heading += Math.sin(tick * 0.7 + idx) * 0.008; }
+                if (isInsideWater(nx, nz)) { sb.mesh.position.x = nx; sb.mesh.position.z = nz; sb.heading += Math.sin(tick * 0.7 + idx) * 0.007; }
                 else sb.heading += Math.PI * 0.75;
                 sb.mesh.position.y = 0.1 + Math.sin(tick * 5 + idx) * 0.06;
                 sb.mesh.rotation.y = sb.heading;
@@ -1980,27 +1964,26 @@
                         pc.wheels.forEach(w => { w.rotation.x -= stageDiff.policeSpeed * 0.7; });
                     }
                 } else if (!pc.destroyed) {
-                    const nextX = pc.mesh.position.x + pc.patrolDir * 0.14;
+                    const nextX = pc.mesh.position.x + pc.patrolDir * 0.11;
                     pc.mesh.position.x = nextX;
                     pc.mesh.rotation.y = pc.patrolDir > 0 ? -Math.PI / 2 : Math.PI / 2;
                     if (Math.abs(pc.mesh.position.x) > 95) pc.patrolDir *= -1;
-                    pc.wheels.forEach(w => { w.rotation.x += 0.1; });
+                    pc.wheels.forEach(w => { w.rotation.x += 0.08; });
                 }
             });
 
-            // پولیس اہلکار (بغیر کسی اسکرین میسج کے گرفتاری / کارروائی)
             policeCops.forEach(copObj => {
                 if (!copObj.exited) return;
                 const copChar = copObj.char;
                 if (copChar.dead) { copChar.respawnTimer--; if (copChar.respawnTimer <= 0) { copChar.dead = false; copChar.hp = 50; copChar.mesh.rotation.x = 0; copChar.mesh.position.y = isCurrentStageSea ? 0.7 : 0; } return; }
-                copChar.walkCycle += 0.25;
+                copChar.walkCycle += 0.2;
                 copChar.leftLeg.rotation.x = Math.sin(copChar.walkCycle) * 0.5; copChar.rightLeg.rotation.x = -Math.sin(copChar.walkCycle) * 0.5;
                 copObj.shootCooldown = Math.max(0, copObj.shootCooldown - 1);
 
                 if (copObj.arrestingGuard) {
                     const g = copObj.arrestingGuard;
                     if (!g.alive) { copObj.arrestingGuard = null; return; }
-                    copChar.mesh.position.x += 0.1; copChar.mesh.position.z -= 0.1;
+                    copChar.mesh.position.x += 0.08; copChar.mesh.position.z -= 0.08;
                     g.mesh.position.set(copChar.mesh.position.x + 1.0, isCurrentStageSea ? 0.7 : 0, copChar.mesh.position.z + 1.0);
                     if (copChar.mesh.position.distanceTo(copObj.car.mesh.position) > 38) {
                         applyHandcuffs(g, false); g.alive = false; g.mesh.visible = false; g.mesh.position.set(0, -50, 0);
@@ -2015,8 +1998,8 @@
                     const gx = crim.mesh.position.x - copChar.mesh.position.x, gz = crim.mesh.position.z - copChar.mesh.position.z, gDist = Math.hypot(gx, gz);
                     copChar.heading = Math.atan2(-gx, -gz); copChar.mesh.rotation.y = copChar.heading + Math.PI;
                     if (gDist > 1.9) {
-                        copChar.mesh.position.x -= Math.sin(copChar.heading) * 0.18; copChar.mesh.position.z -= Math.cos(copChar.heading) * 0.18;
-                        if (copObj.shootCooldown === 0 && gDist < 18) { copObj.shootCooldown = 40; spawnProjectile(copChar.mesh.position.clone().add(new THREE.Vector3(0, 1.1, 0)), new THREE.Vector3(gx / gDist, 0, gz / gDist), 'pistol', true); }
+                        copChar.mesh.position.x -= Math.sin(copChar.heading) * 0.14; copChar.mesh.position.z -= Math.cos(copChar.heading) * 0.14;
+                        if (copObj.shootCooldown === 0 && gDist < 18) { copObj.shootCooldown = 45; spawnProjectile(copChar.mesh.position.clone().add(new THREE.Vector3(0, 1.1, 0)), new THREE.Vector3(gx / gDist, 0, gz / gDist), 'pistol', true); }
                     } else {
                         applyHandcuffs(crim, true); copObj.arrestingGuard = crim;
                     }
@@ -2024,8 +2007,8 @@
                     const tPos = bossActive ? bossChar.mesh.position : playerPos;
                     const dx = tPos.x - copChar.mesh.position.x, dz = tPos.z - copChar.mesh.position.z, dist = Math.hypot(dx, dz);
                     copChar.heading = Math.atan2(-dx, -dz); copChar.mesh.rotation.y = copChar.heading + Math.PI;
-                    if (dist > 4.2) { copChar.mesh.position.x -= Math.sin(copChar.heading) * 0.15; copChar.mesh.position.z -= Math.cos(copChar.heading) * 0.15; }
-                    if (copObj.shootCooldown === 0 && dist < 20) { copObj.shootCooldown = 42; spawnProjectile(copChar.mesh.position.clone().add(new THREE.Vector3(0, 1.1, 0)), new THREE.Vector3(dx / Math.max(0.1, dist), 0, dz / Math.max(0.1, dist)), 'pistol', true); }
+                    if (dist > 4.2) { copChar.mesh.position.x -= Math.sin(copChar.heading) * 0.12; copChar.mesh.position.z -= Math.cos(copChar.heading) * 0.12; }
+                    if (copObj.shootCooldown === 0 && dist < 20) { copObj.shootCooldown = 48; spawnProjectile(copChar.mesh.position.clone().add(new THREE.Vector3(0, 1.1, 0)), new THREE.Vector3(dx / Math.max(0.1, dist), 0, dz / Math.max(0.1, dist)), 'pistol', true); }
                 }
             });
 
@@ -2037,7 +2020,7 @@
                 if (fp.arrestingTarget) {
                     const g = fp.arrestingTarget;
                     if (!g.alive) { fp.arrestingTarget = null; return; }
-                    c.mesh.position.x -= 0.09; c.mesh.position.z += 0.09;
+                    c.mesh.position.x -= 0.075; c.mesh.position.z += 0.075;
                     g.mesh.position.set(c.mesh.position.x + 0.95, isCurrentStageSea ? 0.7 : 0, c.mesh.position.z + 0.95);
                     if (Math.hypot(c.mesh.position.x - fp.spawnPos.x, c.mesh.position.z - fp.spawnPos.z) > 34) {
                         applyHandcuffs(g, false); g.alive = false; g.mesh.visible = false; g.mesh.position.set(0, -50, 0);
@@ -2050,12 +2033,12 @@
                 if (nearGang) {
                     const gx = nearGang.mesh.position.x - c.mesh.position.x, gz = nearGang.mesh.position.z - c.mesh.position.z, gDist = Math.hypot(gx, gz);
                     c.heading = Math.atan2(-gx, -gz); c.mesh.rotation.y = c.heading + Math.PI;
-                    if (gDist > 1.85) { c.mesh.position.x -= Math.sin(c.heading) * 0.16; c.mesh.position.z -= Math.cos(c.heading) * 0.16; c.walkCycle += 0.24; c.leftLeg.rotation.x = Math.sin(c.walkCycle) * 0.5; c.rightLeg.rotation.x = -Math.sin(c.walkCycle) * 0.5; }
+                    if (gDist > 1.85) { c.mesh.position.x -= Math.sin(c.heading) * 0.13; c.mesh.position.z -= Math.cos(c.heading) * 0.13; c.walkCycle += 0.2; c.leftLeg.rotation.x = Math.sin(c.walkCycle) * 0.5; c.rightLeg.rotation.x = -Math.sin(c.walkCycle) * 0.5; }
                     else { applyHandcuffs(nearGang, true); fp.arrestingTarget = nearGang; }
                 } else {
                     fp.patrolTimer--;
                     if (fp.patrolTimer <= 0) { fp.patrolTimer = 120; c.heading += Math.PI / 2; }
-                    const nx = c.mesh.position.x - Math.sin(c.heading) * 0.07, nz = c.mesh.position.z - Math.cos(c.heading) * 0.07;
+                    const nx = c.mesh.position.x - Math.sin(c.heading) * 0.055, nz = c.mesh.position.z - Math.cos(c.heading) * 0.055;
                     if (!hitBuildingOrVehicle(nx, nz, 0.55)) { c.mesh.position.x = nx; c.mesh.position.z = nz; }
                     c.mesh.rotation.y = c.heading + Math.PI;
                 }
@@ -2074,7 +2057,7 @@
                 if (distP < 22 && (bossActive || stageDiff.tier > 0)) {
                     const dx = playerPos.x - gm.mesh.position.x, dz = playerPos.z - gm.mesh.position.z;
                     gm.heading = Math.atan2(-dx, -dz); gm.mesh.rotation.y = gm.heading + Math.PI;
-                    if (gm.shootCooldown === 0) { gm.shootCooldown = 48; spawnProjectile(gm.mesh.position.clone().add(new THREE.Vector3(0, 1.1, 0)), new THREE.Vector3(dx / Math.max(0.1, distP), 0, dz / Math.max(0.1, distP)), 'pistol', true); }
+                    if (gm.shootCooldown === 0) { gm.shootCooldown = 52; spawnProjectile(gm.mesh.position.clone().add(new THREE.Vector3(0, 1.1, 0)), new THREE.Vector3(dx / Math.max(0.1, distP), 0, dz / Math.max(0.1, distP)), 'pistol', true); }
                 }
             });
 
@@ -2091,7 +2074,7 @@
             for (let npc of npcs) {
                 if (npc.dead) { npc.respawnTimer--; if (npc.respawnTimer <= 0) { npc.dead = false; npc.hp = 50; npc.mesh.rotation.x = 0; npc.mesh.position.y = isCurrentStageSea ? 0.7 : 0; } continue; }
                 npc.mesh.position.y = isCurrentStageSea ? 0.7 : 0;
-                const nx = npc.mesh.position.x - Math.sin(npc.heading) * 0.06, nz = npc.mesh.position.z - Math.cos(npc.heading) * 0.06;
+                const nx = npc.mesh.position.x - Math.sin(npc.heading) * 0.045, nz = npc.mesh.position.z - Math.cos(npc.heading) * 0.045;
                 if (isCurrentStageSea && !isInsideHarborIsland(nx, nz)) npc.heading += Math.PI;
                 else { npc.mesh.position.x = nx; npc.mesh.position.z = nz; }
                 npc.mesh.rotation.y = npc.heading + Math.PI;
@@ -2105,7 +2088,7 @@
                     if (!isCurrentStageSea || isInsideHarborIsland(bnx, bnz)) { bossChar.mesh.position.x = bnx; bossChar.mesh.position.z = bnz; }
                     bossChar.mesh.rotation.y = bossChar.heading + Math.PI;
                 }
-                if (dist < 2.8 && Math.round(tick * 50) % 50 === 0) damagePlayer(12 * stageDiff.enemyDmgMult);
+                if (dist < 2.8 && Math.round(tick * 60) % 60 === 0) damagePlayer(12 * stageDiff.enemyDmgMult);
 
                 bossArmy.forEach((g, idx) => {
                     if (!g.alive || g.arrested) return;
@@ -2115,18 +2098,19 @@
                         const gnx = g.mesh.position.x - Math.sin(g.heading) * stageDiff.guardSpeed, gnz = g.mesh.position.z - Math.cos(g.heading) * stageDiff.guardSpeed;
                         if (!isCurrentStageSea || isInsideHarborIsland(gnx, gnz)) { g.mesh.position.x = gnx; g.mesh.position.z = gnz; }
                         g.mesh.rotation.y = g.heading + Math.PI;
-                    } else if (Math.round(tick * 50) % 60 === 0) damagePlayer(7 * stageDiff.enemyDmgMult);
+                    } else if (Math.round(tick * 60) % 70 === 0) damagePlayer(7 * stageDiff.enemyDmgMult);
                 });
             }
 
+            // Player Vehicle / Boat / Tank Speed (Smooth & Balanced)
             if (activeChar.inVehicle) {
                 const v = activeChar.inVehicle;
                 if (v.destroyed) v.speed = 0;
                 else if (v.type === 'water') {
-                    const maxSpd = keys.nitro ? 1.35 : 0.92;
-                    if (keys.gas) v.speed += 0.032; if (keys.brake) v.speed -= 0.036;
-                    v.speed = Math.max(-0.42, Math.min(maxSpd, v.speed)) * 0.965;
-                    if (Math.abs(v.speed) > 0.015) { const dir = v.speed > 0 ? 1 : -1; if (keys.left) v.heading += 0.048 * dir; if (keys.right) v.heading -= 0.048 * dir; }
+                    const maxSpd = keys.nitro ? 1.05 : 0.72;
+                    if (keys.gas) v.speed += 0.024; if (keys.brake) v.speed -= 0.028;
+                    v.speed = Math.max(-0.34, Math.min(maxSpd, v.speed)) * 0.962;
+                    if (Math.abs(v.speed) > 0.015) { const dir = v.speed > 0 ? 1 : -1; if (keys.left) v.heading += 0.042 * dir; if (keys.right) v.heading -= 0.042 * dir; }
                     const nx = v.mesh.position.x - Math.sin(v.heading) * v.speed, nz = v.mesh.position.z - Math.cos(v.heading) * v.speed;
                     let hitShip = false;
                     if (isCurrentStageSea) {
@@ -2141,13 +2125,13 @@
                     if (!hitShip && isInsideWater(nx, nz)) { v.mesh.position.x = nx; v.mesh.position.z = nz; }
                     else v.speed = -v.speed * 0.45;
                     v.mesh.position.y = 0.1 + Math.sin(tick * 5) * 0.06; v.mesh.rotation.y = v.heading;
-                    document.getElementById('speed-num').innerText = Math.round(Math.abs(v.speed) * 125);
+                    document.getElementById('speed-num').innerText = Math.round(Math.abs(v.speed) * 115);
                 } else {
                     const isTank = v.type === 'tank';
-                    const maxSpd = isTank ? (keys.nitro ? 0.95 : 0.65) : (keys.nitro ? 1.38 : 0.96);
-                    if (keys.gas) v.speed += isTank ? 0.022 : 0.03; if (keys.brake) v.speed -= 0.035;
-                    v.speed = Math.max(-0.45, Math.min(maxSpd, v.speed)) * 0.965;
-                    if (Math.abs(v.speed) > 0.015) { const dir = v.speed > 0 ? 1 : -1; if (keys.left) v.heading += (isTank ? 0.035 : 0.045) * dir; if (keys.right) v.heading -= (isTank ? 0.035 : 0.045) * dir; }
+                    const maxSpd = isTank ? (keys.nitro ? 0.75 : 0.52) : (keys.nitro ? 1.08 : 0.74);
+                    if (keys.gas) v.speed += isTank ? 0.018 : 0.024; if (keys.brake) v.speed -= 0.028;
+                    v.speed = Math.max(-0.36, Math.min(maxSpd, v.speed)) * 0.962;
+                    if (Math.abs(v.speed) > 0.015) { const dir = v.speed > 0 ? 1 : -1; if (keys.left) v.heading += (isTank ? 0.032 : 0.04) * dir; if (keys.right) v.heading -= (isTank ? 0.032 : 0.04) * dir; }
                     const nx = v.mesh.position.x - Math.sin(v.heading) * v.speed, nz = v.mesh.position.z - Math.cos(v.heading) * v.speed;
                     const col = checkCarCollision(nx, nz, v.radius, v.mesh, v.speed, v.heading, isTank);
                     if (!col.hit) { v.mesh.position.x = nx; v.mesh.position.z = nz; }
@@ -2156,20 +2140,20 @@
                         v.speed = -v.speed * 0.5;
                     }
                     v.mesh.position.y = isCurrentStageSea ? 0.7 : 0; v.mesh.rotation.y = v.heading;
-                    if (v.turret) v.turret.rotation.y += 0.015;
+                    if (v.turret) v.turret.rotation.y += 0.012;
                     v.wheels.forEach(w => { w.rotation.x -= v.speed * 0.75; });
-                    document.getElementById('speed-num').innerText = Math.round(Math.abs(v.speed) * 145);
+                    document.getElementById('speed-num').innerText = Math.round(Math.abs(v.speed) * 130);
                 }
             } else {
-                const moveSpd = keys.sprint ? 0.45 : 0.24;
+                const moveSpd = keys.sprint ? 0.34 : 0.19;
                 let spd = 0;
-                if (keys.gas) spd = moveSpd; if (keys.brake) spd = -0.16;
-                if (keys.left) activeChar.heading += 0.052; if (keys.right) activeChar.heading -= 0.052;
+                if (keys.gas) spd = moveSpd; if (keys.brake) spd = -0.13;
+                if (keys.left) activeChar.heading += 0.046; if (keys.right) activeChar.heading -= 0.046;
                 const nx = activeChar.mesh.position.x - Math.sin(activeChar.heading) * spd, nz = activeChar.mesh.position.z - Math.cos(activeChar.heading) * spd;
                 if (!hitBuildingOrVehicle(nx, nz, 0.5)) { activeChar.mesh.position.x = nx; activeChar.mesh.position.z = nz; }
                 activeChar.mesh.position.y = isCurrentStageSea ? 0.7 : 0; activeChar.mesh.rotation.y = activeChar.heading + Math.PI;
-                if (sprayingWater && Math.round(tick * 50) % 2 === 0) sprayWaterBurst();
-                document.getElementById('speed-num').innerText = Math.round(Math.abs(spd) * 42);
+                if (sprayingWater && Math.round(tick * 60) % 3 === 0) sprayWaterBurst();
+                document.getElementById('speed-num').innerText = Math.round(Math.abs(spd) * 38);
             }
 
             characters.forEach((ch, idx) => {
@@ -2249,7 +2233,7 @@
             const focusHeading = activeChar.inVehicle ? activeChar.inVehicle.heading : activeChar.heading;
 
             for (let i = repairPickups.length - 1; i >= 0; i--) {
-                repairPickups[i].rotation.y += 0.05;
+                repairPickups[i].rotation.y += 0.04;
                 if (focusPos.distanceTo(repairPickups[i].position) < 3.5) {
                     scene.remove(repairPickups[i]); repairPickups.splice(i, 1);
                     const targetV = activeChar.inVehicle || vehicles[0];
@@ -2262,7 +2246,7 @@
             }
 
             for (let i = coins.length - 1; i >= 0; i--) {
-                coins[i].rotation.z += 0.06;
+                coins[i].rotation.z += 0.05;
                 if (focusPos.distanceTo(coins[i].position) < 3.4) {
                     scene.remove(coins[i]); coins.splice(i, 1);
                     score += 10; coinsBalance += 10;
@@ -2279,7 +2263,7 @@
             else camOff = new THREE.Vector3(0, 2.2, -0.3);
 
             camOff.applyAxisAngle(new THREE.Vector3(0, 1, 0), focusHeading);
-            camera.position.lerp(focusPos.clone().add(camOff), 0.14);
+            camera.position.lerp(focusPos.clone().add(camOff), 0.12);
             camera.lookAt(focusPos.x, focusPos.y + 1.4, focusPos.z);
 
             drawMinimap(focusPos);
